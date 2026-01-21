@@ -1,0 +1,51 @@
+#include <stdio.h>
+#include <string.h>
+
+/* General Vehicle structure */
+struct Vehicle {
+    char brand[20];
+    int speed;
+
+    /* Function to display vehicle details */
+    void (*display)(struct Vehicle *);
+};
+
+/* Function for displaying vehicle details */
+void displayVehicle(struct Vehicle *v) {
+    printf("Vehicle Brand : %s\n", v->brand);
+    printf("Vehicle Speed : %d km/h\n", v->speed);
+}
+
+/* Specific Car structure (inherits Vehicle) */
+struct Car {
+    struct Vehicle vehicle;   // Base structure
+    int numberOfDoors;        // Unique feature
+    char fuelType[10];        // Unique feature
+};
+
+/* Function to display car details */
+void displayCar(struct Car *c) {
+    c->vehicle.display(&c->vehicle);
+    printf("Number of Doors : %d\n", c->numberOfDoors);
+    printf("Fuel Type       : %s\n", c->fuelType);
+}
+
+int main() {
+    /* Create a Car object */
+    struct Car myCar;
+
+    /* Initialize Vehicle part */
+    strcpy(myCar.vehicle.brand, "Toyota");
+    myCar.vehicle.speed = 180;
+    myCar.vehicle.display = displayVehicle;
+
+    /* Initialize Car-specific features */
+    myCar.numberOfDoors = 4;
+    strcpy(myCar.fuelType, "Petrol");
+
+    /* Display Car details */
+    printf("Car Details:\n");
+    displayCar(&myCar);
+
+    return 0;
+}
